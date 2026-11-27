@@ -20,6 +20,9 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
     </style>
 </head>
 <body>
+    <a href="data.php">
+        <button>Lihat Data</button>
+    </a>
     <h1>Pendaftaran Anggota Perpustakaan</h1>
 
     <?php if ($status === "sukses") { ?>

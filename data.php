@@ -14,11 +14,12 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM anggota");
     <title>data mahasiswa</title>
     
     <style>
-        body{
+        body {
             font-family: arial;
         }
         table {
             border-collapse: collapse;
+
         }
         
         th {
@@ -33,6 +34,9 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM anggota");
 </head>
 
 <body>
+    <a href="hapus_anggota.php">
+        <button>Balik form</button>
+    </a>
     <h1>Data Mahasiswa</h1>
 
     <table border="1">
@@ -45,6 +49,8 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM anggota");
                 <th>no_hp</th>
                 <th>jenis_anggota</th>
                 <th>alamat</th>
+                <th>aksi</th>
+                <th>edit</th>
             </tr>
         </thead>
         <tbody>
@@ -62,6 +68,18 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM anggota");
                     <td><?= htmlspecialchars($row['no_hp']); ?></td>
                     <td><?= htmlspecialchars($row['jenis_anggota']); ?></td>
                     <td><?= htmlspecialchars($row['alamat']); ?></td>
+                    <td>
+                        <form action="hapus_anggota.php" method="POST" style="display-inline"
+                            onsubmit="return confirm ('Yakin hapus data ini?');"
+                        >
+                            <input type="hidden" name="id" value="<?= htmlspecialchars($row ['id']);?>">
+                            <button type="submit">hapus</button>
+                        </form>
+                    </td>
+                    
+                    <td>
+                        <a href="edit_anggota.php?id=<?= $row['id'];?>">Edit</a>
+                    </td>
                 </tr>
             <?php }
             ; ?>
