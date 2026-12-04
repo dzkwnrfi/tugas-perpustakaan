@@ -1,6 +1,8 @@
 <?php
 
-require_once ('koneksi.php');
+session_start();
+require_once "koneksi.php";
+require_once "auth.php";
 $hasil = mysqli_query($koneksi, "SELECT * FROM anggota");
 
 ?>
@@ -12,33 +14,43 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM anggota");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>data mahasiswa</title>
-    
+
     <style>
         body {
             font-family: arial;
         }
+
         table {
             border-collapse: collapse;
 
         }
-        
+
         th {
             padding: 10px;
             background-color: blue;
             color: #cccccc;
         }
-        td{
+
+        td {
             padding: 5px;
         }
+        
+        
     </style>
 </head>
 
 <body>
+    <h2>Selamat datang <?= $_SESSION['username']?></h2>
+    <h1>Data Mahasiswa</h1>
     <a href="hapus_anggota.php">
         <button>Balik form</button>
     </a>
-    <h1>Data Mahasiswa</h1>
-
+    
+    <form action="logout.php" method="post" style="display: inline;"
+        onsubmit="return confirm('Yakin anda inginlog out?');">
+            <button type="submit">logout</button>
+    </form>
+    <br><br>
     <table border="1">
         <thead>
             <tr>
@@ -70,15 +82,14 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM anggota");
                     <td><?= htmlspecialchars($row['alamat']); ?></td>
                     <td>
                         <form action="hapus_anggota.php" method="POST" style="display-inline"
-                            onsubmit="return confirm ('Yakin hapus data ini?');"
-                        >
-                            <input type="hidden" name="id" value="<?= htmlspecialchars($row ['id']);?>">
+                            onsubmit="return confirm ('Yakin hapus data ini?');">
+                            <input type="hidden" name="id" value="<?= htmlspecialchars($row['id']); ?>">
                             <button type="submit">hapus</button>
                         </form>
                     </td>
-                    
+
                     <td>
-                        <a href="edit_anggota.php?id=<?= $row['id'];?>">Edit</a>
+                        <a href="edit_anggota.php?id=<?= $row['id']; ?>">Edit</a>
                     </td>
                 </tr>
             <?php }
